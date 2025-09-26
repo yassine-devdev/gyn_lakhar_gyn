@@ -1,237 +1,262 @@
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { LandingBackground } from '@/components/LandingBackground'
+
+const impactStats = [
+  {
+    value: '500+',
+    label: 'Schools Empowered',
+    description: 'Modern learning journeys launched across districts worldwide.',
+    accent: 'from-pink-500 to-purple-500',
+  },
+  {
+    value: '50K+',
+    label: 'Learners Engaged',
+    description: 'Students supported with personalized insights and guidance.',
+    accent: 'from-indigo-500 to-blue-500',
+  },
+  {
+    value: '5K+',
+    label: 'Educators Supported',
+    description: 'Teachers equipped with collaborative, data-rich experiences.',
+    accent: 'from-emerald-500 to-teal-500',
+  },
+]
+
+const milestones = [
+  {
+    year: '2020',
+    title: 'A Spark of Possibility',
+    description:
+      'Born from remote learning challenges, we united educators and technologists to design better experiences.',
+  },
+  {
+    year: '2022',
+    title: 'Scaling Human Impact',
+    description:
+      'We partnered with districts, adding parent engagement, analytics, and collaborative teaching workflows.',
+  },
+  {
+    year: '2024',
+    title: 'Intelligence Everywhere',
+    description:
+      'Grow Your Need now powers AI-driven insights and holistic journeys for global learning communities.',
+  },
+]
+
+const teamMembers = [
+  {
+    name: 'Sarah Johnson',
+    title: 'Chief Executive Officer',
+    bio: 'Former superintendent championing equitable access to transformational tools.',
+    image: '/images_grow/parent-lady-2.jpeg',
+    tagColor: 'from-pink-500 to-rose-500',
+  },
+  {
+    name: 'Michael Chen',
+    title: 'Chief Technology Officer',
+    bio: 'Architect of reliable, scalable ecosystems blending AI, realtime data, and security.',
+    image: '/images_grow/teacher2.jpeg',
+    tagColor: 'from-indigo-500 to-blue-500',
+  },
+  {
+    name: 'Emily Rodriguez',
+    title: 'Chief Product Officer',
+    bio: 'Design leader crafting human-centered journeys for students, parents, and teachers.',
+    image: '/images_grow/parent-lady.png',
+    tagColor: 'from-purple-500 to-violet-500',
+  },
+]
+
+const missionPillars = [
+  {
+    title: 'Access & Equity',
+    description: 'Delivering beautiful, modern experiences to every classroom—no matter the budget or bandwidth.',
+    icon: '🌍',
+  },
+  {
+    title: 'Intelligent Insights',
+    description: 'Translating data into compassionate guidance that fuels growth and celebrates progress.',
+    icon: '💡',
+  },
+  {
+    title: 'Connected Communities',
+    description: 'Uniting students, families, and educators around shared stories, goals, and celebrations.',
+    icon: '🤝',
+  },
+]
 
 export default function WhoWeArePage() {
   return (
-    <div className="min-h-screen bg-white">
+    <LandingBackground className="pb-32">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-50 to-blue-50 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Who We Are
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We are passionate educators and technologists dedicated to revolutionizing 
-            the educational experience for schools, students, parents, and teachers.
-          </p>
-        </div>
-      </section>
 
-      {/* About Us Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">About Us</h2>
-              <p className="text-gray-600 mb-6">
-                Grow Your Need is a comprehensive educational platform that bridges the gap 
-                between traditional learning and modern technology. We believe every student 
-                deserves access to quality education and every educator deserves powerful tools 
-                to make learning engaging and effective.
-              </p>
-              <p className="text-gray-600 mb-6">
-                Our platform serves as a central hub where schools can manage their entire 
-                educational ecosystem, from student enrollment to parent communication, 
-                from teacher resources to performance analytics.
-              </p>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600">500+</div>
-                  <div className="text-gray-600">Schools</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">50K+</div>
-                  <div className="text-gray-600">Students</div>
-                </div>
-              </div>
-            </div>
-            <div className="bg-gray-100 rounded-lg p-8 h-96 flex items-center justify-center">
-              <div className="text-gray-400">
-                [Educational Platform Illustration]
-              </div>
+      <main className="container mx-auto px-4 py-16 space-y-24">
+        {/* Hero */}
+        <section className="grid min-h-[calc(100dvh-5rem)] grid-cols-1 items-center gap-10 py-10 lg:grid-cols-2">
+          <div className="flex h-full max-w-xl flex-col justify-center space-y-5">
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-pink-500/10 text-pink-300 text-sm font-medium">
+              Human-first education technology
+            </span>
+            <h1 className="text-[2.4rem] font-bold leading-tight text-white md:text-[2.8rem] lg:text-[3.1rem]">
+              We design learning journeys that feel personal, empowering, and impossible to forget.
+            </h1>
+            <p className="text-base md:text-lg text-slate-300 leading-relaxed">
+              Grow Your Need is a collective of educators, designers, engineers, and strategists building the
+              digital infrastructure that brings every school community together.
+            </p>
+          </div>
+
+          <div className="relative flex h-full items-center justify-center">
+            <div className="absolute inset-y-6 left-1/2 h-[70%] w-64 -translate-x-1/2 rounded-full bg-rose-500/20 blur-3xl" />
+            <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 shadow-xl shadow-purple-900/40">
+              <Image
+                src="/images_grow/father-with-kids.jpeg"
+                alt="Family learning together with Grow Your Need"
+                width={720}
+                height={520}
+                className="h-full w-full object-contain"
+                priority
+              />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Our Story Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Our Story</h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-8">
-              <div className="flex items-start space-x-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">
-                  1
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">The Beginning (2020)</h3>
-                  <p className="text-gray-600">
-                    Founded by a team of educators and technologists who saw the need for 
-                    better digital tools in education during the global shift to remote learning.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                  2
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Growth & Innovation (2021-2023)</h3>
-                  <p className="text-gray-600">
-                    Expanded our platform to serve multiple school districts, adding features 
-                    for parent engagement, teacher collaboration, and student analytics.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
-                  3
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Today (2024-2025)</h3>
-                  <p className="text-gray-600">
-                    Now serving hundreds of schools worldwide, we continue to innovate with 
-                    AI-powered learning insights and personalized educational experiences.
-                  </p>
-                </div>
-              </div>
+        {/* Impact */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {impactStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur shadow-lg shadow-slate-950/40 p-8"
+            >
+              <div className={`inline-flex items-center justify-center rounded-full bg-gradient-to-r ${stat.accent} px-4 py-1 text-sm font-semibold text-white/90`}>Impact</div>
+              <p className="text-4xl font-bold text-white mt-6">{stat.value}</p>
+              <p className="text-sm uppercase tracking-wide text-slate-400 mt-1">{stat.label}</p>
+              <p className="text-slate-300 mt-4 leading-relaxed">{stat.description}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* About */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1 space-y-5 text-slate-300">
+            <h2 className="text-3xl font-semibold text-white">Why we exist</h2>
+            <p>
+              Schools deserve tools that feel intuitive. Families deserve transparency. Educators deserve time to
+              focus on what matters most—growing brilliant humans. We craft experiences that honour each role in the learning ecosystem.
+            </p>
+            <p>
+              From enrollment management to real-time analytics and parent engagement, our platform adapts to every
+              stage of the journey. We listen deeply, iterate quickly, and lead with empathy.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-200">
+              <li className="rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3">✨ Inclusive by design</li>
+              <li className="rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3">⚡ Real-time decision support</li>
+              <li className="rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3">🤝 Built with educators</li>
+              <li className="rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3">🔐 Enterprise-grade privacy</li>
+            </ul>
+          </div>
+          <div className="order-1 lg:order-2 relative">
+            <div className="absolute top-10 -left-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 -right-6 w-40 h-40 bg-pink-500/10 rounded-full blur-3xl"></div>
+            <div className="relative grid grid-cols-2 gap-4">
+              <Image
+                src="/images_grow/individual-lan.png"
+                alt="Educator dashboard overview"
+                width={320}
+                height={260}
+                className="rounded-3xl border border-white/10 shadow-2xl shadow-purple-900/40"
+              />
+              <Image
+                src="/images_grow/mother-with-kids.png"
+                alt="Parent supporting a student"
+                width={320}
+                height={260}
+                className="rounded-3xl border border-white/10 shadow-2xl shadow-pink-900/30"
+              />
+              <Image
+                src="/images_grow/teacher-1.png"
+                alt="Teacher using Grow Your Need in class"
+                width={320}
+                height={260}
+                className="rounded-3xl border border-white/10 shadow-2xl shadow-indigo-900/30"
+              />
+              <Image
+                src="/images_grow/undefined__Ultra-realistic,_ci.png"
+                alt="Students collaborating"
+                width={320}
+                height={260}
+                className="rounded-3xl border border-white/10 shadow-2xl shadow-purple-900/30"
+              />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Team Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Meet Our Team</h2>
+        {/* Journey */}
+        <section className="rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur p-10">
+          <h2 className="text-3xl font-semibold text-white text-center mb-10">Our journey, shaped with you</h2>
+          <div className="relative">
+            <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-pink-500 via-purple-500 to-indigo-500 opacity-40"></div>
+            <div className="space-y-10 pl-12">
+              {milestones.map((milestone) => (
+                <div key={milestone.year} className="relative">
+                  <div className="absolute left-[-3.1rem] top-0 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-950 text-sm font-semibold text-white shadow-lg shadow-pink-900/30">
+                    {milestone.year}
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-6">
+                    <h3 className="text-xl font-semibold text-white">{milestone.title}</h3>
+                    <p className="text-slate-300 mt-3 leading-relaxed">{milestone.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Team */}
+        <section className="space-y-10">
+          <h2 className="text-3xl font-semibold text-white text-center">Meet the leadership</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                <div className="text-gray-400">CEO</div>
+            {teamMembers.map((member) => (
+              <div
+                key={member.name}
+                className="rounded-3xl border border-white/10 bg-slate-900/70 backdrop-blur p-8 text-center shadow-xl shadow-slate-950/40"
+              >
+                <div className="relative mx-auto mb-6 h-36 w-36 overflow-hidden rounded-full border border-white/20">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover"
+                    sizes="144px"
+                  />
+                </div>
+                <div className={`inline-flex rounded-full bg-gradient-to-r ${member.tagColor} px-4 py-1 text-xs font-semibold text-white/90`}>Leadership</div>
+                <h3 className="text-xl font-semibold text-white mt-4">{member.name}</h3>
+                <p className="text-sm text-pink-200/80 uppercase tracking-wide mt-1">{member.title}</p>
+                <p className="text-slate-300 mt-4 text-sm leading-relaxed">{member.bio}</p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Sarah Johnson</h3>
-              <p className="text-green-600 mb-2">Chief Executive Officer</p>
-              <p className="text-gray-600 text-sm">
-                Former educator with 15 years of experience in educational technology and school administration.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                <div className="text-gray-400">CTO</div>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Michael Chen</h3>
-              <p className="text-blue-600 mb-2">Chief Technology Officer</p>
-              <p className="text-gray-600 text-sm">
-                Software architect with expertise in scalable educational platforms and AI integration.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                <div className="text-gray-400">CPO</div>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Emily Rodriguez</h3>
-              <p className="text-purple-600 mb-2">Chief Product Officer</p>
-              <p className="text-gray-600 text-sm">
-                UX expert focused on creating intuitive educational experiences for all user types.
-              </p>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Mission Section */}
-      <section className="py-20 bg-gradient-to-r from-green-600 to-blue-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-8">Our Mission</h2>
-          <p className="text-xl max-w-4xl mx-auto mb-12">
-            To democratize quality education by providing innovative, accessible, and 
-            comprehensive digital tools that empower educators, engage students, 
-            and connect families in the learning journey.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-4">Accessibility</h3>
-              <p>Making quality education tools available to schools regardless of size or budget.</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-4">Innovation</h3>
-              <p>Continuously evolving our platform with the latest educational technology trends.</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-4">Community</h3>
-              <p>Building stronger connections between students, parents, teachers, and administrators.</p>
-            </div>
+        {/* Mission */}
+        <section className="rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900/80 to-slate-950 p-12 space-y-10">
+          <h2 className="text-3xl font-semibold text-white text-center">Our mission in three promises</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {missionPillars.map((pillar) => (
+              <div key={pillar.title} className="rounded-2xl border border-white/10 bg-slate-900/70 p-8 text-center shadow-lg shadow-slate-950/40">
+                <div className="text-4xl">{pillar.icon}</div>
+                <h3 className="text-xl font-semibold text-white mt-4">{pillar.title}</h3>
+                <p className="text-slate-300 mt-3 leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">What People Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white rounded-lg shadow-lg p-6 border">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                  <span className="text-blue-600 font-semibold">JM</span>
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-semibold">Jennifer Martinez</h4>
-                  <p className="text-gray-600 text-sm">High School Principal</p>
-                </div>
-              </div>
-              <p className="text-gray-600">
-                &ldquo;Grow Your Need has transformed how our school operates. The parent communication 
-                features alone have improved our engagement rates by 300%.&rdquo;
-              </p>
-              <div className="flex text-yellow-400 mt-4">
-                ★★★★★
-              </div>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6 border">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <span className="text-green-600 font-semibold">DS</span>
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-semibold">David Smith</h4>
-                  <p className="text-gray-600 text-sm">Mathematics Teacher</p>
-                </div>
-              </div>
-              <p className="text-gray-600">
-                &ldquo;The analytics dashboard helps me understand each student&apos;s progress in real-time. 
-                It&apos;s incredibly powerful for personalized learning.&rdquo;
-              </p>
-              <div className="flex text-yellow-400 mt-4">
-                ★★★★★
-              </div>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6 border">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                  <span className="text-purple-600 font-semibold">LW</span>
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-semibold">Lisa Wang</h4>
-                  <p className="text-gray-600 text-sm">Parent</p>
-                </div>
-              </div>
-              <p className="text-gray-600">
-                &ldquo;Finally, a platform where I can stay connected with my child&apos;s education. 
-                The mobile app makes it so easy to track progress and communicate with teachers.&rdquo;
-              </p>
-              <div className="flex text-yellow-400 mt-4">
-                ★★★★★
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
-    </div>
+    </LandingBackground>
   )
 }

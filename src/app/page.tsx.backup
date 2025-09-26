@@ -1,0 +1,199 @@
+'use client'
+
+import Navigation from '@/com    {
+      title: 'State Management Demo',
+      href: '/state-demo',
+      description: 'Explore our advanced state management with React Query + Zustand.',
+      icon: '🔄',
+      color: 'from-violet-500 to-purple-500'
+    },
+    {
+      title: 'Auth & Security Demo',
+      href: '/auth-demo',
+      description: 'Complete authentication system with role-based access control.',
+      icon: '🔐',
+      color: 'from-red-500 to-pink-500'
+    },/Navigation'
+import Footer from '@/components/Footer'
+import Link from 'next/link'
+
+export default function Home() {
+  const pages = [
+    {
+      title: 'Who We Are',
+      href: '/who-we-are',
+      description: 'Learn about our mission, team, and the story behind Grow Your Need.',
+      icon: '👥',
+      color: 'from-blue-500 to-cyan-500'
+    },
+    {
+      title: 'Our Vision',
+      href: '/our-vision',
+      description: 'Discover our goals and vision for the future of education.',
+      icon: '🎯',
+      color: 'from-purple-500 to-pink-500'
+    },
+    {
+      title: 'Our Features',
+      href: '/our-features',
+      description: 'Explore the powerful tools and capabilities we offer.',
+      icon: '⚡',
+      color: 'from-green-500 to-blue-500'
+    },
+    {
+      title: 'Login',
+      href: '/login',
+      description: 'Access your account and continue your learning journey.',
+      icon: '🔐',
+      color: 'from-indigo-500 to-blue-500'
+    },
+    {
+      title: 'Sign Up',
+      href: '/sign-up',
+      description: 'Join our community and start growing your potential.',
+      icon: '📝',
+      color: 'from-green-500 to-teal-500'
+    },
+    {
+      title: 'State Management Demo',
+      href: '/state-demo',
+      description: 'Explore our advanced state management with React Query + Zustand.',
+      icon: '�',
+      color: 'from-violet-500 to-purple-500'
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation />
+      
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-green-50 to-blue-50 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            Welcome to{' '}
+            <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+              Grow Your Need
+            </span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
+            Empowering students, parents, and educators with innovative tools for 
+            personalized learning and seamless communication.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/sign-up"
+              className="bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-8 rounded-lg transition-colors shadow-lg"
+            >
+              Get Started Free
+            </Link>
+            <Link
+              href="/our-features"
+              className="bg-white hover:bg-gray-50 text-green-600 font-semibold py-4 px-8 rounded-lg border border-green-600 transition-colors shadow-lg"
+            >
+              Explore Features
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Pages Grid */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Explore Our Platform
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Navigate through our comprehensive platform designed to enhance educational 
+              experiences for everyone in the learning community.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {pages.map((page, index) => (
+              <Link
+                key={index}
+                href={page.href}
+                className="group block p-6 bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg bg-gradient-to-r ${page.color} text-white text-2xl mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                  {page.icon}
+                </div>
+                
+                <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">
+                  {page.title}
+                </h3>
+                
+                <p className="text-gray-600 mb-4">
+                  {page.description}
+                </p>
+                
+                <div className="flex items-center text-green-600 group-hover:text-green-700 font-medium">
+                  Learn More
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+            <div className="p-6">
+              <div className="text-4xl font-bold text-green-600 mb-2">10,000+</div>
+              <div className="text-gray-600">Active Students</div>
+            </div>
+            <div className="p-6">
+              <div className="text-4xl font-bold text-blue-600 mb-2">500+</div>
+              <div className="text-gray-600">Schools</div>
+            </div>
+            <div className="p-6">
+              <div className="text-4xl font-bold text-purple-600 mb-2">2,000+</div>
+              <div className="text-gray-600">Teachers</div>
+            </div>
+            <div className="p-6">
+              <div className="text-4xl font-bold text-orange-600 mb-2">15,000+</div>
+              <div className="text-gray-600">Parents</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-green-600 to-blue-600">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Ready to Transform Your Educational Experience?
+          </h2>
+          <p className="text-xl text-green-100 mb-8">
+            Join thousands of educators, students, and parents who are already growing their potential.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/sign-up"
+              className="bg-white hover:bg-gray-100 text-green-600 font-semibold py-4 px-8 rounded-lg transition-colors shadow-lg"
+            >
+              Start Your Journey
+            </Link>
+            <Link
+              href="/contact-us"
+              className="border-2 border-white hover:bg-white hover:text-green-600 text-white font-semibold py-4 px-8 rounded-lg transition-colors"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  )
+}

@@ -1,0 +1,431 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ENUMS
+
+enum Role {
+  OWNER
+  TEACHER
+  STUDENT
+  PARENT
+  ADMISSIONS_OFFICER
+  INDIVIDUAL
+}
+
+enum AssignmentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SubmissionStatus {
+  PENDING
+  SUBMITTED
+  GRADED
+  LATE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum ApplicationStatus {
+  APPLIED
+  REVIEWING
+  INTERVIEW
+  ACCEPTED
+  REJECTED
+  WAITLISTED
+  ENROLLED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum Mood {
+  HAPPY
+  NEUTRAL
+  SAD
+}
+
+// MODELS
+
+model User {
+  id                String             @id @default(cuid())
+  email             String             @unique
+  name              String?
+  role              Role               @default(INDIVIDUAL)
+  profile           Profile?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  ownedApplications Application[]      @relation("ApplicantOwner")
+  studentInfo       Student?
+  teacherInfo       Teacher?
+  parentInfo        Parent?
+  admissionsOfficer AdmissionsOfficer?
+  posts             Post[]
+  comments          Comment[]
+  sentMessages      Message[]          @relation("MessageSender")
+  receivedMessages  Message[]          @relation("MessageReceiver")
+  threads           Thread[]           @relation("ThreadParticipant")
+  orders            Order[]
+  cart              Cart?
+  Grade             Grade[]
+  Announcement      Announcement[]
+  File              File[]
+  Goal              Goal[]
+  Evaluation        Evaluation[]
+  Booking           Booking[]
+}
+
+model Profile {
+  id       String  @id @default(cuid())
+  bio      String?
+  photoUrl String?
+  user     User    @relation(fields: [userId], references: [id])
+  userId   String  @unique
+}
+
+model Student {
+  id             String        @id @default(cuid())
+  user           User          @relation(fields: [userId], references: [id])
+  userId         String        @unique
+  gpa            Float?
+  attendanceRate Float?
+  riskScore      Float?
+  parents        Parent[]      @relation("StudentChildren")
+  courses        Course[]      @relation("StudentCourses")
+  submissions    Submission[]
+  absences       Attendance[]
+  wellnessLogs   WellnessLog[]
+  grades         Grade[]
+  Section        Section?      @relation(fields: [sectionId], references: [id])
+  sectionId      String?
+}
+
+model Parent {
+  id       String    @id @default(cuid())
+  user     User      @relation(fields: [userId], references: [id])
+  userId   String    @unique
+  children Student[] @relation("StudentChildren")
+}
+
+model Teacher {
+  id          String       @id @default(cuid())
+  user        User         @relation(fields: [userId], references: [id])
+  userId      String       @unique
+  sections    Section[]
+  evaluations Evaluation[] @relation("Observer")
+}
+
+model AdmissionsOfficer {
+  id     String @id @default(cuid())
+  user   User   @relation(fields: [userId], references: [id])
+  userId String @unique
+}
+
+model Course {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  sections    Section[]
+  students    Student[]   @relation("StudentCourses")
+  pdCourses   PD_Course[]
+  Product     Product?    @relation(fields: [productId], references: [id])
+  productId   String?
+}
+
+model Section {
+  id          String              @id @default(cuid())
+  name        String
+  course      Course              @relation(fields: [courseId], references: [id])
+  courseId    String
+  teacher     Teacher             @relation(fields: [teacherId], references: [id])
+  teacherId   String
+  roster      Student[]
+  assignments Assignment[]
+  gradebook   GradebookCategory[]
+  avgGrade    Float?
+  passRate    Float?
+  lateRate    Float?
+  Attendance  Attendance[]
+}
+
+model Assignment {
+  id           String              @id @default(cuid())
+  title        String
+  instructions String?
+  section      Section             @relation(fields: [sectionId], references: [id])
+  sectionId    String
+  dueDate      DateTime
+  points       Int?
+  status       AssignmentStatus    @default(DRAFT)
+  submissions  Submission[]
+  rubric       Rubric?             @relation(fields: [rubricId], references: [id])
+  rubricId     String?
+  template     AssignmentTemplate? @relation(fields: [templateId], references: [id])
+  templateId   String?
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  assignment   Assignment       @relation(fields: [assignmentId], references: [id])
+  assignmentId String
+  student      Student          @relation(fields: [studentId], references: [id])
+  studentId    String
+  content      String?
+  fileUrl      String?
+  submittedAt  DateTime         @default(now())
+  status       SubmissionStatus @default(PENDING)
+  grade        Grade?
+}
+
+model Grade {
+  id           String     @id @default(cuid())
+  submission   Submission @relation(fields: [submissionId], references: [id])
+  submissionId String     @unique
+  score        Float
+  gradedAt     DateTime   @default(now())
+  grader       User       @relation(fields: [graderId], references: [id])
+  graderId     String
+  student      Student    @relation(fields: [studentId], references: [id])
+  studentId    String
+}
+
+model GradebookCategory {
+  id        String  @id @default(cuid())
+  name      String
+  weight    Float
+  section   Section @relation(fields: [sectionId], references: [id])
+  sectionId String
+}
+
+model GradeScale {
+  id         String @id @default(cuid())
+  name       String
+  thresholds Json? // Example: [{"name": "A", "min": 90}, {"name": "B", "min": 80}]
+}
+
+model Attendance {
+  id        String           @id @default(cuid())
+  date      DateTime
+  status    AttendanceStatus
+  student   Student          @relation(fields: [studentId], references: [id])
+  studentId String
+  section   Section          @relation(fields: [sectionId], references: [id])
+  sectionId String
+  reason    String?
+}
+
+model WellnessLog {
+  id        String   @id @default(cuid())
+  mood      Mood
+  student   Student  @relation(fields: [studentId], references: [id])
+  studentId String
+  createdAt DateTime @default(now())
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  String
+  channel   String? // e.g., "school-wide", "grade-10"
+  createdAt DateTime @default(now())
+}
+
+model Application {
+  id             String            @id @default(cuid())
+  owner          User              @relation("ApplicantOwner", fields: [ownerId], references: [id])
+  ownerId        String
+  submissionDate DateTime          @default(now())
+  status         ApplicationStatus @default(APPLIED)
+  demographics   Json?
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  thread     Thread   @relation(fields: [threadId], references: [id])
+  threadId   String
+  sender     User     @relation("MessageSender", fields: [senderId], references: [id])
+  senderId   String
+  receiver   User     @relation("MessageReceiver", fields: [receiverId], references: [id])
+  receiverId String
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model Thread {
+  id            String    @id @default(cuid())
+  participants  User[]    @relation("ThreadParticipant")
+  messages      Message[]
+  lastMessageAt DateTime  @default(now())
+}
+
+model Lesson {
+  id         String               @id @default(cuid())
+  title      String
+  date       DateTime
+  objectives Json?
+  activities Json?
+  standards  CurriculumStandard[]
+}
+
+model CurriculumStandard {
+  id      String   @id @default(cuid())
+  name    String
+  lessons Lesson[]
+}
+
+model Rubric {
+  id          String       @id @default(cuid())
+  name        String
+  criteria    Json? // Example: [{"description": "Clarity", "points": 10}]
+  assignments Assignment[]
+}
+
+model Resource {
+  id        String   @id @default(cuid())
+  title     String
+  tags      String[]
+  url       String
+  views     Int      @default(0)
+  downloads Int      @default(0)
+}
+
+model File {
+  id         String @id @default(cuid())
+  name       String
+  size       Int
+  url        String
+  uploader   User   @relation(fields: [uploaderId], references: [id])
+  uploaderId String
+}
+
+model PD_Course {
+  id          String    @id @default(cuid())
+  name        String
+  hours       Float
+  completedAt DateTime?
+  course      Course    @relation(fields: [courseId], references: [id])
+  courseId    String
+}
+
+model Goal {
+  id       String @id @default(cuid())
+  name     String
+  status   String // e.g., "On Track", "Completed"
+  progress Float
+  user     User   @relation(fields: [userId], references: [id])
+  userId   String
+}
+
+model Evaluation {
+  id         String   @id @default(cuid())
+  observer   Teacher  @relation("Observer", fields: [observerId], references: [id])
+  observerId String
+  observee   User     @relation(fields: [observeeId], references: [id])
+  observeeId String
+  ratings    Json?
+  createdAt  DateTime @default(now())
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?
+  category    String?
+  courses     Course[]
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    String
+  items     OrderItem[]
+  total     Float
+  createdAt DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+}
+
+model Cart {
+  id     String     @id @default(cuid())
+  user   User       @relation(fields: [userId], references: [id])
+  userId String     @unique
+  items  CartItem[]
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cart      Cart    @relation(fields: [cartId], references: [id])
+  cartId    String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  service     String
+  bookingDate DateTime
+  status      String // e.g., "Confirmed", "Pending"
+}
+
+// Models from the initial file tree that are not yet defined
+// For example, Post and Comment if they are part of a blog or forum feature
+model Post {
+  id        String    @id @default(cuid())
+  title     String
+  content   String
+  author    User      @relation(fields: [authorId], references: [id])
+  authorId  String
+  comments  Comment[]
+  createdAt DateTime  @default(now())
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  String
+  post      Post     @relation(fields: [postId], references: [id])
+  postId    String
+  createdAt DateTime @default(now())
+}
+
+model AssignmentTemplate {
+  id          String       @id @default(cuid())
+  name        String
+  assignments Assignment[]
+  usage_count Int          @default(0)
+}
